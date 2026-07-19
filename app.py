@@ -2,15 +2,18 @@
 SimKon v1.0 — Simulasi Operasi Produksi Konstruksi
 Fokus: Earthmoving (galian & angkut) saja — untuk pembelajaran.
 
-Modul:
-  1. Konteks operasi Earthmoving
-  2. Input Parameter
-  3. Simulation Engine (DES)
-  4. Visualisasi & Hasil
-  5. Feedback Edukasi & What-if
+Entry point Streamlit Community Cloud: app.py (root project)
 """
 
 from __future__ import annotations
+
+# Pastikan root project ada di sys.path (penting di Streamlit Cloud / Linux)
+import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 import streamlit as st
 

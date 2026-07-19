@@ -54,22 +54,35 @@ python -m tests.test_simulation_engine
 
 ## Deploy ke Streamlit Community Cloud
 
-1. Push repositori ini ke GitHub.
+1. Push **seluruh** isi folder proyek ke GitHub (termasuk folder `modules/`).
 2. Buka [share.streamlit.io](https://share.streamlit.io) dan login.
-3. **New app** → pilih repo, branch, dan **Main file path:** `app.py`.
-4. Pastikan `requirements.txt` terdeteksi (otomatis).
-5. Deploy.
+3. **New app** → pilih repo & branch.
+4. **Main file path:** `app.py` (file di root repo, sejajar dengan folder `modules/`).
+5. Pastikan di GitHub terlihat struktur seperti di bawah (huruf kecil: `modules`, bukan `Modules`).
+6. Deploy / **Reboot app** setelah push terbaru.
+
+Jika muncul `ModuleNotFoundError: modules...`, biasanya folder `modules` belum ter-push ke GitHub. Cek di web GitHub bahwa `modules/feedback.py` ada.
 
 ## Struktur proyek
 
 ```
-SimKon/
-├── app.py                 # Entry point Streamlit
-├── requirements.txt       # Dependensi Python
+SimKon/                      ← root repo (yang di-push ke GitHub)
+├── app.py                   # Entry point Streamlit (WAJIB di root)
+├── requirements.txt
 ├── README.md
 ├── .gitignore
-├── modules/               # Engine, UI parameter, visualisasi, antrian
-└── tests/                 # Uji unit simulation engine
+├── modules/                 # paket Python (huruf kecil)
+│   ├── __init__.py          # wajib agar `import modules.*` jalan
+│   ├── feedback.py
+│   ├── operation_selection.py
+│   ├── parameter_input.py
+│   ├── plot_style.py
+│   ├── queueing_theory.py
+│   ├── queueing_viz.py
+│   ├── simulation_engine.py
+│   └── visualization.py
+└── tests/
+    └── test_simulation_engine.py
 ```
 
 ## Lisensi & tujuan
